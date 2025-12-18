@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us | Bay Academy</title>
+  <style>
+    body {
+      background: #13171A;
+      color: #F6F7F8;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.light-mode {
+      background: #F6F7F8;
+      color: #13171A;
+    }
+
+    /* NAV BAR */
+    nav {
+      background: #1f2428;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    nav a {
+      color: #F6F7F8;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    body.light-mode nav {
+      background: #ddd;
+    }
+    body.light-mode nav a {
+      color: #13171A;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+    input, textarea {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    textarea {
+      height: 120px;
+      resize: none;
+    }
+    button, input[type="submit"] {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #1f2428;
+      color: #F6F7F8;
+      transition: background 0.3s;
+    }
+    button:hover, input[type="submit"]:hover {
+      background: #2d3338;
+    }
+    body.light-mode button,
+    body.light-mode input[type="submit"] {
+      background: #ddd;
+      color: #13171A;
+    }
+    body.light-mode button:hover,
+    body.light-mode input[type="submit"]:hover {
+      background: #ccc;
+    }
+
+    #confirmation {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #191d1f;
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  color: #F6F7F8;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #8ab4f8;
+}
+
+/* Light mode */
+body.light-mode .navbar {
+  background: #e6e6e6;
+}
+
+body.light-mode .nav-links a {
+  color: #13171A;
+}
+
+body.light-mode .nav-links a:hover {
+  color: #0056b3;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+ <nav class="navbar">
+  <div class="nav-logo">Bay Academy</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/service">Services</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+
+  <h1>Contact Bay Academy</h1>
+  <p>
+    Have a question, concern, or feedback?<br>
+    Fill out the form below and we’ll get back to you as soon as possible.
+  </p>
+
+  <button onclick="toggleMode()" id="modeBtn">Dark Mode</button>
+
+  <!-- CONTACT FORM -->
+  <h2>Get in Touch</h2>
+  <form id="contactForm">
+    <input type="text" id="contactName" placeholder="Your Name" required><br>
+    <input type="email" id="contactEmail" placeholder="Your Email" required><br>
+    <textarea id="contactMessage" placeholder="Your Message" required></textarea><br>
+    <input type="submit" value="Send Message">
+  </form>
+
+  <p id="confirmation"></p>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      const btn = document.getElementById("modeBtn");
+      btn.innerText = document.body.classList.contains('light-mode')
+        ? "Light Mode"
+        : "Dark Mode";
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let name = document.getElementById("contactName").value;
+      document.getElementById("confirmation").innerHTML =
+        "Thank you, " + name + "! Your message has been sent 📩";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

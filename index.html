@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Bay Academy</title>
+
+  <style>
+    body {
+      background: #13171A;
+      color: #F6F7F8;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light-mode {
+      background: #F6F7F8;
+      color: #13171A;
+    }
+
+    /* ===== NAV BAR ===== */
+    nav {
+      background: #1f2428;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #F6F7F8;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #4da3ff;
+    }
+
+    body.light-mode nav {
+      background: #ddd;
+    }
+
+    body.light-mode nav a {
+      color: #13171A;
+    }
+
+    body.light-mode nav a:hover {
+      color: #0066cc;
+    }
+
+    /* ===== PAGE CONTENT ===== */
+    .container {
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #1f2428;
+      color: #F6F7F8;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #2d3338;
+    }
+
+    body.light-mode button {
+      background: #ddd;
+      color: #13171A;
+    }
+
+    body.light-mode button:hover {
+      background: #ccc;
+    }
+
+    #modalBackdrop {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    #modalBox {
+      background: #191d1f;
+      padding: 2em;
+      border-radius: 20px;
+      max-width: 350px;
+      margin: 120px auto;
+    }
+
+    body.light-mode #modalBox {
+      background: #f0f0f0;
+      color: #13171A;
+    }
+    .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #191d1f;
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  color: #F6F7F8;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #8ab4f8;
+}
+
+/* Light mode */
+body.light-mode .navbar {
+  background: #e6e6e6;
+}
+
+body.light-mode .nav-links a {
+  color: #13171A;
+}
+
+body.light-mode .nav-links a:hover {
+  color: #0056b3;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+  <div class="nav-logo">Bay Academy</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/service">Services</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+
+  <div class="container">
+    <h1>🔥 Welcome to My Flask Website!</h1>
+    <p>This page is powered by Flask.</p>
+
+    <h2>Welcome to Bay Academy</h2>
+    <p>
+      We are the Bay Area Demons, located in Oakland, California.
+      Bay Academy combines academic excellence with competitive athletics,
+      creating a vibrant and diverse student community.
+    </p>
+
+    <button onclick="toggleMode()" id="modeBtn">Dark Mode</button>
+    <button id="donateButton">Donate</button>
+
+    <p id="demo"></p>
+
+    <h2>Enter Your Name</h2>
+    <form id="myForm">
+      <input type="text" id="nameInput" placeholder="Your name">
+      <input type="submit" value="Submit">
+    </form>
+    <p id="result"></p>
+  </div>
+
+  <div id="modalBackdrop">
+    <div id="modalBox">
+      <p>Thank you for supporting Bay Academy! 💙</p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      const btn = document.getElementById("modeBtn");
+      btn.innerText = document.body.classList.contains('light-mode')
+        ? "Light Mode"
+        : "Dark Mode";
+    }
+
+    const donateButton = document.getElementById("donateButton");
+    const demo = document.getElementById("demo");
+
+    donateButton.addEventListener("mouseover", () => demo.innerHTML = "Ready to donate?");
+    donateButton.addEventListener("mouseout", () => demo.innerHTML = "");
+    donateButton.addEventListener("click", openModal);
+
+    function openModal() {
+      document.getElementById('modalBackdrop').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').style.display = 'none';
+      demo.innerHTML = "Thanks for your support!";
+    }
+
+    document.getElementById("myForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let name = document.getElementById("nameInput").value;
+      document.getElementById("result").innerHTML = "Hello, " + name + "! 👋";
+    });
+  </script>
+
+</body>
+</html>

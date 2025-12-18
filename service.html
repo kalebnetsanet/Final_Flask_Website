@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bay Academy Services</title>
+  <style>
+    body {
+      background: #13171A;
+      color: #F6F7F8;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light-mode {
+      background: #F6F7F8;
+      color: #13171A;
+    }
+
+    /* ===== NAV BAR ===== */
+    nav {
+      background: #1f2428;
+      padding: 15px 0;
+    }
+
+    nav a {
+      color: #F6F7F8;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    body.light-mode nav {
+      background: #ddd;
+    }
+
+    body.light-mode nav a {
+      color: #13171A;
+    }
+
+    /* ===== PAGE CONTENT ===== */
+    main {
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .service-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      background: #191d1f;
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: scale(1.05);
+    }
+
+    body.light-mode .service-card {
+      background: #e6e6e6;
+      color: #13171A;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #1f2428;
+      color: #F6F7F8;
+    }
+
+    body.light-mode button {
+      background: #ddd;
+      color: #13171A;
+    }
+
+    #modalBackdrop {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    #modalBox {
+      background: #191d1f;
+      padding: 2em;
+      border-radius: 20px;
+      max-width: 350px;
+      margin: 120px auto;
+    }
+
+    body.light-mode #modalBox {
+      background: #f0f0f0;
+      color: #13171A;
+    }
+    .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #191d1f;
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  color: #F6F7F8;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #8ab4f8;
+}
+
+/* Light mode */
+body.light-mode .navbar {
+  background: #e6e6e6;
+}
+
+body.light-mode .nav-links a {
+  color: #13171A;
+}
+
+body.light-mode .nav-links a:hover {
+  color: #0056b3;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAV BAR ===== -->
+  <nav class="navbar">
+  <div class="nav-logo">Bay Academy</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/service">Services</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+
+  <main>
+    <h1>Bay Academy Services</h1>
+    <p>
+      Bay Academy offers a wide range of academic and athletic services designed
+      to help students grow, succeed, and reach their full potential.
+    </p>
+
+    <button onclick="toggleMode()" id="modeBtn">Dark Mode</button>
+
+    <div class="service-container">
+      <div class="service-card">
+        <h3>Academic Counseling</h3>
+        <p>Personalized guidance to help students choose the right path.</p>
+        <button onclick="openModal('Academic Counseling')">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Athletic Training</h3>
+        <p>Professional coaching and conditioning for student athletes.</p>
+        <button onclick="openModal('Athletic Training')">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Tutoring Services</h3>
+        <p>Extra academic support across multiple subjects.</p>
+        <button onclick="openModal('Tutoring Services')">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Career Preparation</h3>
+        <p>Resume building, interviews, and future planning.</p>
+        <button onclick="openModal('Career Preparation')">Learn More</button>
+      </div>
+    </div>
+
+    <div id="modalBackdrop">
+      <div id="modalBox">
+        <p id="modalText"></p>
+        <button onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      const btn = document.getElementById("modeBtn");
+      btn.innerText = document.body.classList.contains('light-mode')
+        ? "Light Mode"
+        : "Dark Mode";
+    }
+
+    function openModal(serviceName) {
+      document.getElementById("modalText").innerHTML =
+        "More information about <strong>" + serviceName + "</strong> coming soon!";
+      document.getElementById("modalBackdrop").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
